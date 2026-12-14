@@ -1,15 +1,21 @@
-import Hero from "@/components/Hero"
-import AboutMe from "@/components/AboutMe"
-import Projects from "@/components/Projects"
-
-
+import Hero from '@/components/Hero';
+import Projects from '@/components/Projects';
+import Experience from '@/components/Experience';
+import Skills from '@/components/Skills';
+import About from '@/components/About';
+import Contact from '@/components/Contact';
 
 export default function Homepage() {
-    return (
-        <main className="mx-auto max-w-3xl px-4 sm:px-6 md:max-w-5xl">
-            <Hero />
-            <AboutMe />
-            <Projects />
-        </main>
-    )
+  return (
+    <main>
+      <Hero />
+      <div className="max-w-content mx-auto px-6">
+        <Projects />
+        <Experience />
+        <Skills />
+        <About />
+        <Contact />
+      </div>
+    </main>
+  );
 }

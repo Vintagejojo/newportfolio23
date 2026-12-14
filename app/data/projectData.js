@@ -1,42 +1,59 @@
 const projects = [
   {
-    name: 'Next.js Blog',
-    description: 'A personal blog I developed using Next.js 13, leveraging MDX for flexible content authoring and Tailwind CSS for a sleek, responsive design.',
-    image: '/nextjsblogfrontpage.webp',
-    github: 'https://github.com/Vintagejojo/jojonxtblog23',
-    link: 'https://fiftyshadesofv.vercel.app/',
-  },
-  {
     name: 'Hometown Workforce',
     description:
-      'I developed a website using ASP.NET Core with MongoDB and MySQL backends, designed to help users find and schedule appointments with handymen in their area. My contributions focused on code cleanup, optimization, and integrating AI features to enhance user experience',
+      'Scheduling platform connecting homeowners with local service providers. Integrated AI features across a dual-database architecture.',
     image: '/wfskillsimage.webp',
     github: 'https://github.com/Vintagejojo/HometownWorkforce',
     link: 'https://wfskills.com/',
+    stack: ['ASP.NET', 'MongoDB', 'MySQL', 'React'],
+    year: '2024',
+    featured: true,
+  },
+  {
+    name: 'Next.js Blog',
+    description:
+      'MDX-powered personal blog with RSS feed, syntax highlighting, and responsive design.',
+    image: '/nextjsblogfrontpage.webp',
+    github: 'https://github.com/Vintagejojo/jojonxtblog23',
+    link: 'https://fiftyshadesofv.vercel.app/',
+    stack: ['Next.js', 'MDX', 'Tailwind'],
+    year: '2023',
+    featured: false,
   },
   {
     name: 'Mississippi Pathfinder',
     description:
-      'I revamped this WordPress site using custom PHP and CSS, transforming it into a comprehensive resource that helps Mississippians find trade opportunities and further education, complete with 40 newly added custom pages.',
+      'Custom PHP/CSS rebuild with 40 added pages helping Mississippians find trade and education opportunities.',
     image: '/mspathfinderimage.webp',
-    github: 'https://github.com/Vintagejojo',
+    github: null,
     link: 'https://mspathfinder.org/',
+    stack: ['PHP', 'WordPress', 'CSS'],
+    year: '2024',
+    featured: false,
   },
   {
     name: 'Mississippi Coding Academies',
     description:
-      'I contributed to the design and development of a WordPress site, customizing layouts with CSS and enhancing functionality through bespoke PHP solutions.',
+      'Design and development contributions to the organization website, including custom CSS and PHP functionality.',
     image: '/mscodingsc.webp',
-    github: 'https://github.com/Vintagejojo',
+    github: null,
     link: 'https://mscoding.org/',
+    stack: ['WordPress', 'PHP', 'CSS'],
+    year: '2024',
+    featured: false,
   },
   {
     name: 'Can Help',
     description:
-      'A WordPress-based service platform designed to let users schedule helpers to move their trash bins to the curb, built with custom CSS and PHP to create a streamlined and responsive experience.',
+      'Service scheduling platform built on WordPress with custom CSS and PHP for a streamlined booking experience.',
     image: '/canhelpsc.webp',
-    github: 'https://github.com/Vintagejojo',
+    github: null,
     link: 'https://can-help.com',
+    stack: ['WordPress', 'PHP', 'CSS'],
+    year: '2023',
+    featured: false,
   },
 ];
+
 export default projects;

@@ -1,61 +1,104 @@
-import React from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import projects from '@/app/data/projectData';
-import { BsGithub, BsLink } from 'react-icons/bs';
+import SectionHeader from './common/SectionHeader';
+
+function ProjectLinks({ github, link }) {
+  return (
+    <div className="flex gap-4">
+      {github ? (
+        <a
+          href={github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-mono text-xs text-text-muted hover:text-text-primary transition-colors"
+          aria-label="View source code"
+        >
+          {'</>'}
+        </a>
+      ) : (
+        <span className="font-mono text-xs text-text-muted opacity-30" title="Client work — no public repo">
+          {'</>'}
+        </span>
+      )}
+      <a
+        href={link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-mono text-xs text-text-muted hover:text-text-primary transition-colors"
+        aria-label="View live site"
+      >
+        ↗
+      </a>
+    </div>
+  );
+}
+
+function ProjectRow({ project }) {
+  const hoverBg = project.featured ? 'bg-surface hover:bg-surface-high' : 'bg-transparent hover:bg-surface';
+  const py = project.featured ? 'py-8' : 'py-6';
+
+  return (
+    <div
+      className={`group relative overflow-hidden mb-2 transition-shadow duration-100 [box-shadow:inset_2px_0_0_transparent] hover:[box-shadow:inset_2px_0_0_#6366f1] ${hoverBg} px-6 ${py}`}
+    >
+      {/* Ghost screenshot — desktop only, fades in on hover */}
+      <div
+        className="hidden md:block absolute right-0 top-0 h-full w-2/5 opacity-0 group-hover:opacity-30 transition-opacity duration-200 pointer-events-none"
+        aria-hidden="true"
+      >
+        <Image
+          src={project.image}
+          alt=""
+          fill
+          className="object-cover object-left"
+        />
+        {project.featured ? (
+          <div className="absolute inset-0 bg-gradient-to-r from-surface-high via-surface-high/70 to-transparent" />
+        ) : (
+          <div className="absolute inset-0 bg-gradient-to-r from-surface via-surface/70 to-transparent" />
+        )}
+      </div>
+
+      <div className="relative z-10 flex flex-col md:flex-row md:items-start md:justify-between gap-6">
+        <div className="flex-1">
+          <div className="flex items-center gap-3 mb-2">
+            <h3 className={`text-text-primary font-medium ${project.featured ? 'text-lg font-semibold' : ''}`}>
+              {project.name}
+            </h3>
+            {project.featured && (
+              <span className="font-mono text-xs text-accent border border-accent/40 px-2 py-0.5">
+                Featured
+              </span>
+            )}
+          </div>
+          <p className="text-text-secondary text-sm leading-relaxed mb-3 max-w-lg">
+            {project.description}
+          </p>
+          <div className="flex flex-wrap gap-4">
+            {project.stack.map((tech) => (
+              <span key={tech} className="font-mono text-xs text-code">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex flex-row md:flex-col items-center md:items-end gap-4 md:gap-3 shrink-0">
+          <span className="font-mono text-xs text-text-muted">{project.year}</span>
+          <ProjectLinks github={project.github} link={project.link} />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function Projects() {
   return (
-    <section className="projects">
-      <h2 className="text-center font-bold text-4xl text-generalbg header-shadow">
-        Proof of Work
-        <hr className="w-50 h-1 my-3 mx-auto bg-slate-500 border-0 rounded" />
-      </h2>
-      {projects.map((project, idx) => {
-        return (
-          <div key={idx}>
-            <div className="flex flex-col items-center sm:w-1/2 md:w-full md:mb-12 w-500 h-500 ">
-              <div className="project-image">
-                <div className="image_wrapper mt-4">
-                  <Image
-                    src={project.image}
-                    alt="picture of my project"
-                    height={500}
-                    width={500}
-                    className="rounded-xl shadow-xl hover:opacity-80 sm:mt-4"
-                  />
-                </div>
-              </div>
-              {/* paragraph section below */}
-              <div className="mt-4 md:mt-2 flex flex-col md:flex-row md:items-center md:justify-between">
-                <p className="md:flex md:items-center md:justify-between">
-                  <span className="text-xl md:text-2xl xl:text-4xl mr-4 header-shadow text-fuchsia-500 block md:inline mt-2 mr-2">
-                    {project.name}
-                  </span>
-                  <span className="text-slate-100 tracking-wide text-sm md:text-base xl:text-desc mt-4 mr-2">
-                    {project.description}
-                  </span>
-                </p>
-                {/* icon below */}
-                <div className="flex items-center justify-end space-x-3 mt-4 md:mt-0">
-                  <Link href={project.github} target="_blank">
-                    <BsGithub
-                      size={20}
-                      className=" text-fuchsia-500 hover:text-generalbg hover:translate-y-1 hover:opacity-80 cursor-pointer"
-                    />
-                  </Link>
-                  <Link href={project.link} target="_blank">
-                    <BsLink
-                      size={20}
-                      className="text-fuchsia-500 hover:text-generalbg hover:translate-y-1 hover:opacity-80 cursor-pointer"
-                    />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        );
-      })}
+    <section id="projects" className="py-24 scroll-mt-16">
+      <SectionHeader label="Projects" />
+      {projects.map((project) => (
+        <ProjectRow key={project.name} project={project} />
+      ))}
     </section>
   );
 }

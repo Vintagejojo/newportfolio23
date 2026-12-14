@@ -2,66 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
-
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-  --skybluehue-icon-rgb: 125, 186, 212;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-    --skybluehue-icon-rgb: 125, 186, 212;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  /* background: linear-gradient(to right, #0f2027, #203a43, #1a3f4f); */
-  background: #000;
+  background-color: #0a0a0a;
+  color: #f5f5f5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.image-wrapper {
-  position: relative;
-  width: 100%;
-  height: 0;
-  padding-bottom: 100%; /* Maintain the aspect ratio (1:1) for square images */
-  overflow: hidden;
+@keyframes cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
 }
 
-.eightbit-btn {
-  background: #6a0dad; /* Royal Purple */
+.cursor-blink {
   display: inline-block;
-  position: relative;
-  text-align: center;
-  font-size: 30px;
-  padding: 20px;
-  font-family: 'Press Start 2P', cursive;
-  color: white;
-  box-shadow: inset (-6px) (-6px) 0px 0px #4aa52e; /* Highlight */
+  width: 2px;
+  height: 0.8em;
+  background-color: #6366f1;
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: cursor-blink 1s step-end infinite;
 }
 
-.eightbit-btn:hover,
-.eightbit-btn:focus {
-  background: #5b0c90; /* Slightly darker royal purple */
-  box-shadow: inset (-9px) (-9px) 0px 0px #4aa52e; /* Highlight */
-}
-
-.eightbit-btn:active {
-  box-shadow: inset 6px 6px 0px 0px #4aa52e; /* Highlight */
-}
-
-.header-shadow {
-  text-shadow:     6px 6px 8px gray,                 /* original soft drop shadow */
-    0 0 8px rgba(106, 13, 173, 0.6),  /* purple glow */
-    0 0 2px white;                    /* subtle white halo */
-}
-
-/* .icon-color {
-  background: #7DBAD4;
-} */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #444444; }

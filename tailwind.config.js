@@ -7,30 +7,24 @@ module.exports = {
   ],
   theme: {
     extend: {
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-conic':
-          'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
-      },
       colors: {
-        iconbg: '#7DBAD4',
-        generalbg: '#E9F3F8',
-        gold: '#FFD700',
-        electricBlue: '#00FFFF',
-        royalPurple: '#6A0DAD',
-        crimsonRed: '#DC143C',
+        bg: '#0a0a0a',
+        surface: '#111111',
+        'surface-high': '#1a1a1a',
+        border: '#2a2a2a',
+        'text-primary': '#f5f5f5',
+        'text-secondary': '#888888',
+        'text-muted': '#444444',
+        accent: '#6366f1',
+        'accent-light': '#818cf8',
+        code: '#22d3ee',
       },
-
-      animation: {
-        bounce:
-          'bounce 0.5s alternate cubic-bezier(0.95, 0.05, 0.795, 0.035) infinite',
+      fontFamily: {
+        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'Consolas', 'monospace'],
       },
-
-      keyframes: {
-        bounce: {
-          from: { transform: 'translateY(10px)' },
-          to: { transform: 'translateY(0)' },
-        },
+      maxWidth: {
+        content: '1100px',
       },
     },
   },

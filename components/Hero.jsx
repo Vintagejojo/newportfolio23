@@ -1,95 +1,216 @@
 'use client';
-import React, { useEffect, useRef } from 'react';
-import { Link } from 'react-scroll/modules';
-import { HiArrowDown } from 'react-icons/hi';
+import { useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
+import Image from 'next/image';
 import * as THREE from 'three';
 
-export default function Hero() {
-  const sphereRef = useRef(null);
+function HeroParticles() {
+  const mountRef = useRef(null);
 
   useEffect(() => {
-    // === THREE SETUP ===
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
-    const renderer = new THREE.WebGLRenderer({ alpha: true });
+    const el = mountRef.current;
+    if (!el) return;
 
-    renderer.setSize(400, 400);
-    if (sphereRef.current) {
-      sphereRef.current.appendChild(renderer.domElement);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(
+      60,
+      el.clientWidth / el.clientHeight,
+      0.1,
+      1000,
+    );
+    camera.position.z = 100;
+
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false });
+    renderer.setSize(el.clientWidth, el.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    el.appendChild(renderer.domElement);
+
+    const count = 220;
+    const positions = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      positions[i * 3]     = (Math.random() - 0.5) * 180;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 100;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 60;
     }
 
-    // === LIGHTING ===
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
-    scene.add(ambientLight);
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    const mat = new THREE.PointsMaterial({
+      color: 0x6366f1,
+      size: 0.5,
+      transparent: true,
+      opacity: 0.45,
+    });
+    const points = new THREE.Points(geo, mat);
+    scene.add(points);
 
-    // === TEXTURE & MATERIAL ===
-    const texture = new THREE.TextureLoader().load('/jopic.jpg');
-    const sphereGeometry = new THREE.SphereGeometry(2, 32, 32);
-    const sphereMaterial = new THREE.MeshStandardMaterial({ map: texture });
-    const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
+    let baseRotY = 0;
+    let mouseOffsetX = 0;
+    let mouseOffsetY = 0;
+    let targetMouseX = 0;
+    let targetMouseY = 0;
 
-    // Rotate to show front of the image
-    sphere.rotation.y = Math.PI * 1.5;
+    const handleMouseMove = (e) => {
+      targetMouseX = (e.clientX / window.innerWidth - 0.5) * 0.4;
+      targetMouseY = (e.clientY / window.innerHeight - 0.5) * 0.15;
+    };
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
 
-    scene.add(sphere);
+    const handleResize = () => {
+      camera.aspect = el.clientWidth / el.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(el.clientWidth, el.clientHeight);
+    };
+    window.addEventListener('resize', handleResize, { passive: true });
 
-    // Camera position
-    camera.position.z = 5;
-
-    // === ANIMATION ===
-    let step = 0;
+    let frameId;
     const animate = () => {
-      requestAnimationFrame(animate);
-      step += 0.03;
-
-      // Bounce + Sway
-      sphere.position.y = Math.sin(step) * 0.1;
-      sphere.position.x = Math.sin(step * 0.6) * 0.05;
-
+      frameId = requestAnimationFrame(animate);
+      baseRotY += 0.0003;
+      mouseOffsetX += (targetMouseX - mouseOffsetX) * 0.04;
+      mouseOffsetY += (targetMouseY - mouseOffsetY) * 0.04;
+      points.rotation.y = baseRotY + mouseOffsetX;
+      points.rotation.x = mouseOffsetY;
       renderer.render(scene, camera);
     };
     animate();
 
-    // === CLEANUP ===
     return () => {
+      cancelAnimationFrame(frameId);
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('resize', handleResize);
+      geo.dispose();
+      mat.dispose();
       renderer.dispose();
-      if (sphereRef.current?.contains(renderer.domElement)) {
-        sphereRef.current.removeChild(renderer.domElement);
+      if (el.contains(renderer.domElement)) {
+        el.removeChild(renderer.domElement);
       }
     };
   }, []);
 
   return (
-    <section>
-      <div className="flex flex-col text-center items-center justify-center mt-10 py-6 sm:py-20 md:flex-row md:space-x-4 md:text-left md:py-30">
-        <div className="md:w-1/2 md:mt-2">
-          <div ref={sphereRef}></div>
-        </div>
-        <div className="md:mt-2 md:w-3/5">
-          <h1 className="header-shadow font-bold text-4xl text-generalbg mt-6 md:text-7xl md:mt-0">
-            Hey there. I'm Jordan.
-          </h1>
-          <p className="text-lg text-generalbg mt-4 mb-6 md:text-2xl">
-            I'm a{' '}
-            <span className="font-semibold text-fuchsia-400">
-              Full Stack Engineer{' '}
-            </span>
-            transforming challenges into seamless digital solutions
-          </p>
-        </div>
-      </div>
+    <div
+      ref={mountRef}
+      className="absolute inset-0 pointer-events-none"
+      aria-hidden="true"
+    />
+  );
+}
 
-      <div className="flex flex-row justify-center">
-        <Link
-          to="AboutMe"
-          activeClass="active"
-          spy={true}
-          smooth={true}
-          offset={-100}
-          duration={500}
-        >
-          <HiArrowDown size={35} className="animate-bounce" />
-        </Link>
+const container = {
+  animate: { transition: { staggerChildren: 0.1 } },
+};
+
+const item = {
+  initial: { opacity: 0, y: 20 },
+  animate: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
+  },
+};
+
+export default function Hero() {
+  return (
+    <section
+      id="home"
+      className="relative min-h-screen flex items-center pt-14 overflow-hidden"
+    >
+      <HeroParticles />
+
+      <div className="relative z-10 max-w-content mx-auto px-6 py-24 w-full">
+        <div className="flex flex-col md:flex-row items-center md:items-start gap-12 md:gap-20">
+
+          {/* Photo */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.85 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="shrink-0"
+          >
+            <motion.div
+              animate={{ y: [-8, 8, -8] }}
+              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+              className="relative"
+            >
+              <Image
+                src="/jopic.jpg"
+                alt="Jordan Roland"
+                width={256}
+                height={256}
+                className="rounded-full object-cover object-top w-48 h-48 md:w-56 md:h-56 lg:w-64 lg:h-64"
+                priority
+              />
+              {/* Spinning dashed ring */}
+              <motion.div
+                animate={{ rotate: 360 }}
+                transition={{ duration: 14, repeat: Infinity, ease: 'linear' }}
+                className="absolute inset-[-10px] rounded-full border border-dashed border-accent/50"
+              />
+              {/* Static outer ring */}
+              <div className="absolute inset-[-20px] rounded-full border border-border" />
+            </motion.div>
+          </motion.div>
+
+          {/* Text */}
+          <motion.div
+            variants={container}
+            initial="initial"
+            animate="animate"
+            className="flex flex-col text-center md:text-left"
+          >
+            <motion.p
+              variants={item}
+              className="font-mono text-xs text-text-muted uppercase tracking-widest mb-6"
+            >
+              Available for opportunities
+            </motion.p>
+
+            <motion.h1
+              variants={item}
+              className="text-5xl md:text-6xl lg:text-7xl font-bold text-text-primary tracking-tight leading-none mb-5"
+            >
+              Jordan Roland
+              <span className="cursor-blink" aria-hidden="true" />
+            </motion.h1>
+
+            <motion.p
+              variants={item}
+              className="font-mono text-sm text-code mb-7 leading-relaxed"
+            >
+              Full-Stack Engineer · USAF Veteran · Instructor
+            </motion.p>
+
+            <motion.p
+              variants={item}
+              className="text-lg text-text-secondary leading-relaxed mb-10 max-w-lg mx-auto md:mx-0"
+            >
+              I build production software and teach engineers how to do the
+              same. 15 years in tech, from military systems to shipped products.
+            </motion.p>
+
+            <motion.div
+              variants={item}
+              className="flex flex-wrap gap-4 justify-center md:justify-start"
+            >
+              <a
+                href="#projects"
+                className="px-6 py-3 bg-accent text-white font-mono text-sm hover:bg-accent-light transition-colors"
+              >
+                View Projects ↓
+              </a>
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-3 border border-border text-text-secondary font-mono text-sm hover:border-text-secondary hover:text-text-primary transition-colors"
+              >
+                Download Resume
+              </a>
+            </motion.div>
+          </motion.div>
+
+        </div>
       </div>
     </section>
   );

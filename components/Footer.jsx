@@ -1,36 +1,16 @@
-import React from 'react';
-import { BsGithub, BsLinkedin, BsTwitter } from 'react-icons/bs';
-
 export default function Footer() {
   return (
-    <footer className="mx-auto max-w-3xl px-4 sm:px-6 md:max-w-5xl">
-      <hr className="w-full h-0.5 mx-auto mt-8 bg-neutral-100 border-0" />
-      <div className="mx-auto p-4 flex flex-col text-center text-neutral-900 md:flex-row md:justify-between">
-        <div>
-          <p className="text-electricBlue">© 2025 Made by Jojo</p>
-        </div>
-        <div className="flex flex-row items-center justify-center space-x-3">
-          <a
-            href="https://github.com/Vintagejojo"
-            rel="nonreferrer"
-            target="_blank"
-          >
-            <BsGithub
-              className="hover:translate-x-1 transition-transform cursor-pointer bg-electricBlue rounded"
-              size={30}
-            />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/jordan-roland-28a28359"
-            rel="nonreferrer"
-            target="_blank"
-          >
-            <BsLinkedin
-              className="hover:translate-x-1 transition-transform cursor-pointer bg-electricBlue rounded"
-              size={30}
-            />
-          </a>
-        </div>
+    <footer className="border-t border-border">
+      <div className="max-w-content mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p className="font-mono text-xs text-text-muted">
+          © 2025 Jordan Roland
+        </p>
+        <a
+          href="#"
+          className="font-mono text-xs text-text-muted hover:text-text-primary transition-colors uppercase tracking-widest"
+        >
+          Back to top ↑
+        </a>
       </div>
     </footer>
   );
