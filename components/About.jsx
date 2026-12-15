@@ -7,16 +7,19 @@ export default function About() {
 
       <div className="max-w-xl space-y-6">
         <p className="text-text-secondary leading-relaxed">
-          Gulf Coast based. USAF veteran who transitioned into software
-          engineering and hasn&apos;t stopped building since.
+          Based in Jackson, MS and working remotely. I bring a systems-minded,
+          product-focused approach shaped by U.S. Air Force service, where I was
+          a Journeyman Weather Forecaster.
         </p>
         <p className="text-text-secondary leading-relaxed">
-          I teach full-stack development, write production code, and spend spare
-          time tinkering with drone and robotics systems.
+          I&apos;ve delivered disaster-response and public-health platforms
+          supporting over $2M in aid and improving operational efficiency by
+          70%. Outside of work, I tinker with drone and robotics systems.
         </p>
         <p className="text-text-secondary leading-relaxed">
-          Equal parts technologist and instructor — I build things and teach
-          people how to build them.
+          I&apos;m completing a B.S. in Software Engineering at Western
+          Governors University and hold FEMA ICS-100, 200, 700, and 800
+          certifications in emergency management and leadership.
         </p>
 
         <div className="flex gap-6 pt-4">

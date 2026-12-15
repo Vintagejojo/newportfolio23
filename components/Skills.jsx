@@ -1,27 +1,22 @@
+import AnimateText from './common/AnimateText';
 import SectionHeader from './common/SectionHeader';
 
 const skillCategories = [
   {
     label: 'Languages',
-    items: ['JavaScript / TypeScript', 'Python', 'Go', 'C#', 'PHP'],
+    items: ['JavaScript', 'TypeScript', 'SQL', 'Python', 'Go'],
   },
   {
     label: 'Frameworks',
-    items: [
-      'React / React Native',
-      'Next.js',
-      'Node.js + Express',
-      'ASP.NET Core',
-      'Tailwind CSS',
-    ],
+    items: ['React', 'Next.js', 'Node.js', 'Vue', 'Tailwind CSS', 'Bootstrap'],
   },
   {
     label: 'Databases',
-    items: ['PostgreSQL', 'MongoDB', 'MySQL'],
+    items: ['PostgreSQL', 'MongoDB', 'Redis', 'Supabase'],
   },
   {
     label: 'Tools',
-    items: ['Git / GitHub', 'Linux', 'WordPress'],
+    items: ['Docker', 'Git', 'Postman', 'Vitest', 'Railway', 'WebSockets'],
   },
 ];
 
@@ -39,7 +34,10 @@ export default function Skills() {
             <ul className="space-y-2.5">
               {category.items.map((item) => (
                 <li key={item} className="text-sm text-text-secondary">
-                  {item}
+                  <AnimateText
+                    text={item}
+                    className="relative block whitespace-nowrap cursor-default hover:text-text-primary transition-colors"
+                  />
                 </li>
               ))}
             </ul>

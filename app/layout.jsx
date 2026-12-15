@@ -18,7 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata = {
   title: 'Jordan Roland — Full-Stack Engineer',
   description:
-    'Full-Stack Engineer, USAF Veteran, and Instructor based in the Gulf Coast.',
+    'Full-Stack Engineer and USAF Veteran based in Jackson, MS, working with React, TypeScript, Node.js, and PostgreSQL.',
 };
 
 export default function RootLayout({ children }) {

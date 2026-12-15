@@ -178,15 +178,16 @@ export default function Hero() {
               variants={item}
               className="font-mono text-sm text-code mb-7 leading-relaxed"
             >
-              Full-Stack Engineer · USAF Veteran · Instructor
+              Full-Stack Engineer · USAF Veteran
             </motion.p>
 
             <motion.p
               variants={item}
               className="text-lg text-text-secondary leading-relaxed mb-10 max-w-lg mx-auto md:mx-0"
             >
-              I build production software and teach engineers how to do the
-              same. 15 years in tech, from military systems to shipped products.
+              Full-stack JavaScript engineer with 4+ years of production
+              experience building and deploying web systems, from
+              disaster-response platforms to sales intelligence tools.
             </motion.p>
 
             <motion.div

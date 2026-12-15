@@ -1,5 +1,16 @@
 const projects = [
   {
+    name: 'Tradecraft',
+    description:
+      'Desktop trading bot and strategy engine with DCA, RSI, Bollinger Bands, and MACD strategies. A real-time Go engine consumes WebSocket market feeds to generate confidence-scored signals, manage positions, and track P&L across paper and live trading.',
+    image: '/tradecraftscreenshot.webp',
+    github: 'https://github.com/Vintagejojo/trading-bot',
+    link: null,
+    stack: ['Go', 'Vue.js', 'Wails', 'SQLite', 'WebSockets'],
+    year: '2026',
+    featured: true,
+  },
+  {
     name: 'Hometown Workforce',
     description:
       'Scheduling platform connecting homeowners with local service providers. Integrated AI features across a dual-database architecture.',
